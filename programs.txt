@@ -1,0 +1,733 @@
+//2A - Explore various Flutter widgets (Text, Image, Container, etc.).
+import 'package:flutter/material.dart';
+
+void main()=> runApp(MyApp());
+
+class MyApp extends StatelessWidget{
+  
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return MaterialApp(
+      home:Scaffold(
+        body:Column(
+          children:[
+		          Text('Hello,This is a Text'),
+		          Image.network('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxYvcV6QP-EahnBrtFbQOJSpAsNgOm9AW7_w&s',
+                height:250),
+		          Container(
+                  padding: EdgeInsets.all(10),
+			            color:Colors.yellow,
+                  child:Text('This is text inside container'),
+		          ),
+	        ],
+        ),
+      ),
+    );
+  }
+}
+
+
+//2B - Implement different layout structures using Row, Column, and Stack widgets.
+import 'package:flutter/material.dart';
+
+void main()=>runApp(MyApp());
+
+class MyApp extends StatelessWidget{
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context)
+  {
+    return MaterialApp(
+      home:Scaffold(
+        appBar:AppBar(title:Text('Layout Structures')),
+        body:Column(
+          children:[
+
+            Text('Row Layout'),
+            Row(
+              mainAxisAlignment:MainAxisAlignment.spaceEvenly,
+              children:<Widget>[
+                  Container(color:Colors.red,width:80,height:80),
+                  Container(color:Colors.yellow,width:80,height:80),
+                  Container(color:Colors.green,width:80,height:80),
+              ],
+            ),
+
+            Text('Column Layout'),
+            Column(
+              children:<Widget>[
+                  Container(color:Colors.red,width:80,height:80),
+                  Container(color:Colors.yellow,width:80,height:80),
+                  Container(color:Colors.green,width:80,height:80),
+              ],
+            ),
+
+            Text('Stack Layout'),
+            Stack(
+              alignment:Alignment.center,
+              children:<Widget>[
+                  Container(color:Colors.red,width:150,height:150),
+                  Container(color:Colors.yellow,width:100,height:100),
+                  Container(color:Colors.green,width:50,height:50),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+//3A - Design a responsive UI that adapts to different screen sizes.
+import 'package:flutter/material.dart';
+
+void main() => runApp(ResponsiveLayout());
+
+class ResponsiveLayout extends StatelessWidget{
+
+  const ResponsiveLayout({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return MaterialApp(
+      home:Scaffold(
+        appBar:AppBar(title:Text('UI Layout for different Screen Size')),
+        body:LayoutBuilder(
+            builder:(context,constraints){
+              if(constraints.maxWidth<600){
+                return Center(
+                              child: Text('Mobile Layout',style:TextStyle(fontSize:20))
+                );
+              }else{
+                return Center(
+                  child: Text('Desktop Layout',style:TextStyle(fontSize:20))
+                );
+              }
+            }
+        ),
+      ),
+    );
+  }
+}
+
+
+//3B - Implement media queries and breakpoints for responsiveness.
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold( 
+        body:ResponsiveHome(), 
+      )
+    );
+  }
+}
+
+class ResponsiveHome extends StatelessWidget {
+  const ResponsiveHome({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+
+    
+    if (screenWidth < 600) {
+      return mobileLayout();
+    } else if (screenWidth < 1200) {
+      return tabletLayout();
+    } else {
+      return desktopLayout();
+    }
+  }
+
+  Widget mobileLayout() => Center(child: Text('Mobile Layout'));
+  Widget tabletLayout() => Center(child: Text('Tablet Layout'));
+  Widget desktopLayout() => Center(child: Text('Desktop Layout'));
+}
+
+//4A - Set up navigation between different screens using Navigator.
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget{
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return MaterialApp(
+      title : 'Simple Navigation',
+      home: HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget{
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar:AppBar(title:Text('Home Screen')),
+      body:Center(
+        child:ElevatedButton(
+          onPressed:(){
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => SecondScreen() ),
+            );
+          },
+          child : Text('Go to Second Screen'),
+        )
+      )
+    );
+  }
+}
+
+class SecondScreen extends StatelessWidget{
+  const SecondScreen({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar:AppBar(title:Text('Second Screen')),
+      body:Center(
+        child:ElevatedButton(
+          onPressed:(){
+            Navigator.pop(context);
+          },
+          child:Text('Go Back to Home'),
+        ),
+      ),
+    );
+  }
+}
+
+//4B - Implement navigation with named routes.
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget{
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return MaterialApp(
+       title:'Navigation with Named Routes',
+       initialRoute : '/',
+       routes:{
+        '/' : (context) => HomeScreen(),
+        '/second' : (context) => SecondScreen(),
+       },
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget{
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar:AppBar(title:Text('Home Screen')),
+      body:Center(
+        child:ElevatedButton(
+          onPressed:(){
+            Navigator.pushNamed(context,'/second');
+          },
+          child:Text('Go to Second Screen'),
+        ),
+      ),
+    );
+  }
+}
+
+class SecondScreen extends StatelessWidget{
+  const SecondScreen({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar:AppBar(title:Text('Second Screen')),
+      body:Center(
+        child:ElevatedButton(
+          onPressed:(){
+            Navigator.pop(context);
+          },
+          child:Text('Go Back to Home'),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+//5i.Learn about Stateless Widget
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget{
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context){
+    return MaterialApp(
+      home:Scaffold(
+       body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('This is a Stateless Widget'),
+            ElevatedButton(
+              onPressed: () {},
+              child: Text('Click Me'),
+            ),
+          ],
+        ),
+     ),
+    )
+   );
+ }
+}
+
+//5ii.Illustrate about stateful widgets
+import 'package:flutter/material.dart';
+
+void main()=> runApp(MyApp());
+
+class MyApp extends StatefulWidget{
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp>{
+
+  int _counter=0;
+
+  @override
+  Widget build(BuildContext context){
+      return MaterialApp(
+        home:Scaffold(
+          body:Center(
+            child:Column(
+              mainAxisAlignment:MainAxisAlignment.center,
+              children:[
+                  Text('I am Stateful Widget'),
+                  SizedBox(height:40),
+
+                  Text('Counter : $_counter'),
+                  SizedBox(height:40),
+                  
+                  ElevatedButton(
+                    onPressed:(){
+                      setState(() => _counter++);
+                    },
+                    child:Text('Increment Counter'),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+  }
+}
+
+//5iii.Learn about stateless and stateful widgets
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget{
+
+  @override
+  Widget build(BuildContext context){
+    return MaterialApp(
+      home:Scaffold(
+        body:Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children:[
+              StatelessDemo(),
+
+              SizedBox(height:50),
+
+              StatefulDemo(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class StatelessDemo extends StatelessWidget{
+
+  @override
+  Widget build(BuildContext context){
+    return Center(
+      child:Text('I am Stateless Widget'),
+    );
+  }
+}
+
+class StatefulDemo extends StatefulWidget{
+  State<StatefulDemo> createState() => _StatefulDemoState();
+}
+
+class _StatefulDemoState extends State<StatefulDemo>{
+
+  int _counter=0;
+  Widget build(BuildContext context){
+    return Center(
+      child:Column(
+        children:[
+          Text('I am a Stateful Widget'),
+          SizedBox(height:20),
+          
+          Text('Counter : $_counter'),
+          SizedBox(height:10),
+          
+          ElevatedButton(
+            onPressed:(){
+                setState(()=>_counter++);
+            },
+            child:Text('Increment Counter'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+//6B - Apply styling using themes and custom styles.
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget{
+
+  Widget build(BuildContext context){
+    return MaterialApp(
+      title:'Styled App',
+      theme:ThemeData(
+        primarySwatch : Colors.teal,
+
+        textTheme:TextTheme(
+          headlineMedium : TextStyle(fontSize:24,fontWeight:FontWeight.bold,color:Colors.red),
+          bodyMedium : TextStyle(fontSize:18,color:Colors.blue), 
+        ),
+        
+        elevatedButtonTheme : ElevatedButtonThemeData(
+          style:ElevatedButton.styleFrom(
+            backgroundColor : Colors.black,
+            foregroundColor : Colors.white,
+            textStyle : TextStyle(fontSize: 20),
+            padding : EdgeInsets.symmetric(horizontal:24,vertical:42), 
+          ),
+        ),
+      ),
+
+      home:HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget{
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar: AppBar(title: Text('Styled App')),
+      body:Center(
+        child:Column(
+          mainAxisAlignment:MainAxisAlignment.center,
+          children:[
+            Text('This is Heading',style:Theme.of(context).textTheme.headlineMedium),
+            SizedBox(height:40),
+
+            Text('This is body text',style:Theme.of(context).textTheme.bodyMedium),
+            SizedBox(height:40),
+
+            ElevatedButton(
+              onPressed:(){},
+              child:Text('Styled Button'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+//8A -  Add animations to UI elements using Flutter's animation framework.
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Tap Animation',
+      home: TapAnimationDemo(),
+    );
+  }
+}
+
+class TapAnimationDemo extends StatefulWidget {
+  @override
+  State<TapAnimationDemo> createState() => _TapAnimationDemoState();
+}
+
+class _TapAnimationDemoState extends State<TapAnimationDemo> {
+  bool _toggle = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: GestureDetector(
+          onTap: () => setState(() => _toggle = !_toggle),
+          child: AnimatedContainer(
+            duration: Duration(seconds: 1),
+            width: _toggle ? 200 : 100,
+            height: _toggle ? 200 : 100,
+            decoration: BoxDecoration(
+              color: _toggle ? Colors.purple : Colors.blue,
+              borderRadius: BorderRadius.circular(_toggle ? 30 : 0),
+            ),
+            child: Center(
+              child: Text(
+                'Tap Me',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+--Short version of above code
+import 'package:flutter/material.dart';
+
+void main()=>runApp(TapAnimationDemo());
+
+class TapAnimationDemo extends StatefulWidget{
+  State<TapAnimationDemo> createState()=> _TapAnimationDemoState();
+}
+
+class _TapAnimationDemoState extends State<TapAnimationDemo>{
+  bool _toggle=false;
+
+  Widget build(BuildContext context){
+    return MaterialApp(
+      title:'Animation Demo',
+      home:Scaffold(
+        body:Center(
+          child:GestureDetector(
+            onTap:()=>setState(()=>_toggle=!_toggle),
+            child:AnimatedContainer(
+              duration:Duration(seconds:1),
+              width:_toggle?300:100,
+              height:_toggle?300:100,
+              decoration:BoxDecoration(
+                color:_toggle?Colors.purple:Colors.blue,
+                borderRadius:BorderRadius.circular(_toggle?30:0),
+              ),
+              child:Center(child:Text('Tap Me',style:TextStyle(fontSize:18,fontWeight:FontWeight.bold)))
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+/*Create a program to ask the user for a number. 
+Depending on whether the number is even or odd, 
+print out an appropriate message to the user.*/
+
+import 'dart:io';
+
+void main() {
+  // Prompt the user
+  stdout.write('Enter a number to check even/odd: ');
+  
+  // Read and parse input safely
+  String? input = stdin.readLineSync();
+  int? num = int.tryParse(input ?? '');   //If input is null then, ??'' returns empty string , to avoid runtime errors
+
+  // Validate and respond
+  if (num! % 2 == 0) {
+    print('$num is an even number.');
+  } else {
+    print('$num is an odd number.');
+  }
+}
+
+(or)
+import 'dart:io';
+
+void main(){
+  stdout.write('Enter a number:');
+  int? n = int.tryParse(stdin.readLineSync() ?? '');
+
+  if(n==null) return;
+  
+  if(n%2==0)
+    print('$n is an even number');
+  else
+    print('$n is an odd number');
+}
+
+
+/*
+  Create a program that asks the user to enter their name and their age. 
+  Print out a message that tells how many years they have to be 100 years old.
+*/ 
+
+import 'dart:io';
+
+void main(){
+  
+  stdout.write('Enter Your Name : ');
+  String? name = stdin.readLineSync();
+
+  stdout.write('Enter your age : ');
+  int? age = int.tryParse(stdin.readLineSync() ?? '');
+
+  int yearsTo100 = 100-age!;   //If u avoid '!' it raises error
+  print('Hi $name, you will be 100 years old in $yearsTo100 years.');
+
+}
+
+(or)
+import 'dart:io';
+void main()
+{
+  stdout.write('Enter your name :');
+  String? name = stdin.readLineSync();
+
+  stdout.write('Enter your age : ');
+  int? age = int.tryParse(stdin.readLineSync() ?? '');
+  
+  if(name==null || age==null)
+    return;
+  
+  if (age >= 100) {
+  print('$name, you are already 100 or older.');
+  } else {
+  print('$name, you are ${100 - age} years away from turning 100.');
+  }
+}
+
+
+
+/*
+Create a program that asks the user for a number and then prints out a list of all the divisors of that number.
+*/
+
+import 'dart:io';
+
+void main(){
+  stdout.write('Enter a number,to print divisors : ');
+  int? num = int.tryParse(stdin.readLineSync() ?? '');
+
+  if(num==null){
+    print('Enter a valid number');
+    return;
+  }
+
+  print('Divisors of $num are : ');
+  for(int i=1;i<=num;i++){
+    if(num%i == 0)
+      print(i);
+  }
+}
+
+
+
+
+
+/*Create a program to ask the user for a string and print out whether this string is a palindrome or not.*/ 
+import 'dart:io';
+
+void main() {
+  stdout.write('Enter a string: ');
+  String? input = stdin.readLineSync();
+
+  if (input == null || input.isEmpty) {
+    print('Please enter a valid string.');
+    return;
+  }
+
+  // Normalize the string (optional: remove spaces, lowercase)
+  String normalized = input.replaceAll(' ', '').toLowerCase();
+  //splits the normalized string into characters,reverse them and join as string
+  String reversed = normalized.split('').reversed.join();   
+
+  if (normalized == reversed) {
+    print('"$input" is a palindrome.');
+  } else {
+    print('"$input" is not a palindrome.');
+  }
+}
+
+
+/*Write a program that asks the user how many Fibonacci numbers to generate and then generates them [use functions].*/
+import 'dart:io';
+
+void main() {
+  // Ask user for number of Fibonacci terms
+  stdout.write('How many Fibonacci numbers to generate? : ');
+  int? n = int.tryParse(stdin.readLineSync() ?? '');
+
+  // Validate input
+  if (n == null || n <= 0) {
+    print('Enter a valid positive number.');
+    return;
+  }
+
+  print('$n Fibonacci numbers:');
+  generateFibonacci(n);
+}
+
+// Function to generate and print Fibonacci sequence
+void generateFibonacci(int n) {
+  int a = 0;
+  int b = 1;
+
+  if (n >= 1) print(a);
+  if (n >= 2) print(b);
+
+  for (int i = 3; i <= n; i++) {
+    int c = a + b;
+    print(c);
+    a = b;
+    b = c;
+  }
+}
+
+
+
+
